@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>ระบบบันทึกสภาพการปฏิบัติงานประจำวัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eff2;--sf:#fff;--ink:#17262f;--mut:#5d717d;--ln:#c8d4da;--ac:#0e5a6e;--ac2:#e2eff3;--wn:#fff4d6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f171c;--sf:#17232a;--ink:#e6eef2;--mut:#93a7b2;--ln:#2c3e48;--ac:#6cc0d4;--ac2:#18323b;--wn:#3a3115;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f171c;--sf:#17232a;--ink:#e6eef2;--mut:#93a7b2;--ln:#2c3e48;--ac:#6cc0d4;--ac2:#18323b;--wn:#3a3115;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",sans-serif}
+header{background:var(--ac);color:#fff;padding:14px 20px 0}
+header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 10px;opacity:.85;font-size:.9rem}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:#fff;padding:9px 16px;font:inherit;border-radius:8px 8px 0 0;cursor:pointer;opacity:.8}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 48px}
+button,input,textarea,select{font:inherit;color:inherit}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar strong{margin-left:6px}
+.bar button,.btn{border:1px solid var(--ln);background:var(--sf);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+select{width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+input,textarea{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;width:100%}
+.bar input{width:auto}
+.grid{display:grid;grid-template-columns:1fr 210px;gap:16px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:1.05rem;color:var(--ac)}
+.card h4{margin:12px 0 4px;font-size:.95rem}
+.rw{display:grid;grid-template-columns:1fr 110px 48px;gap:10px;align-items:center;padding:3px 0}
+.rw input{text-align:right}.rw em{font-style:normal;color:var(--mut)}
+.tt{display:flex;justify-content:space-between;border-top:1px solid var(--ln);margin-top:6px;padding-top:6px;font-weight:700}
+aside .card{padding:10px}aside h3{margin:2px 6px 6px}
+.dy{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer}
+.dy:hover,.dy.on{background:var(--ac2)}
+.warn{background:var(--wn);padding:8px 12px;border-radius:8px}
+#st{color:var(--mut)}#st.er{color:#c0392b;font-weight:700}
+.sm{color:var(--mut);font-size:.9rem}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.fl{grid-template-columns:1fr}}
+.fl label{display:block}.fl label span{display:block;font-size:.9rem;color:var(--mut)}
+/* กระดาษรายงาน (คงสีขาว-ดำเสมอเพราะเป็นเอกสาร) */
+.paper{background:#fff;color:#000;max-width:794px;margin:0 auto;padding:44px 52px;border:1px solid var(--ln);box-shadow:0 2px 14px #0002;font-size:16px;line-height:1.5;overflow-x:auto}
+.paper h2{text-align:center;font-size:2rem;margin:0 0 14px}
+.paper h3{margin:14px 0 2px;font-size:1.02rem}
+.paper p{margin:3px 0}.paper .i{padding-left:1.5em}.paper .i2{padding-left:3em}
+.paper hr{border:0;border-top:1px solid #000;margin:8px 0}
+.paper table{width:100%;border-collapse:collapse}
+.paper .t td{padding:1px 4px;vertical-align:bottom}
+.paper .t td:first-child{padding-left:3em}
+.paper .gh{font-weight:700;padding-left:2em!important}
+.paper .r{text-align:right;white-space:nowrap}.paper .nm{text-align:right;width:90px;border-bottom:1px dotted #444}.paper .u{width:56px}
+.paper .bd td{font-weight:700}
+.paper .sg{margin:34px 0 0 52%;text-align:center}
+.paper .g th,.paper .g td{border:1px solid #000;padding:3px 6px;font-size:.92rem}
+.paper .g th{background:#e8eef0}.paper .g td.n{text-align:right}
+.fr{border:2px dashed var(--ln);height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px}.fr img{max-width:100%;max-height:100%;object-fit:contain}
+.paper .pp{break-before:page;page-break-before:always;margin-top:30px}.paper .pfr{border:1px solid #000;height:350px;display:flex;align-items:center;justify-content:center;margin:12px 0 2px;overflow:hidden}.paper .pfr img{max-width:100%;max-height:100%;object-fit:contain}.paper .cap{text-align:center;min-height:1.6em;margin:0 0 10px}
+@media print{.np,header{display:none!important}body{background:#fff}main{padding:0;max-width:none}.paper{border:0;box-shadow:none;padding:0}@page{size:A4;margin:16mm}}
+</style></head>
+<body>
+<header class="np"><h1>ระบบบันทึกสภาพการปฏิบัติงานและเหตุการณ์แวดล้อมประจำวัน</h1><p id="hp"></p>
+<nav><button data-t="entry">กรอกข้อมูลประจำวัน</button><button data-t="report">รายงานประจำวัน</button><button data-t="summary">รายงานสรุป</button><button data-t="set">ตั้งค่าโครงการ</button></nav></header>
+<main><div id="app"></div></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=(t=new Date())=>new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const sh=(d,n)=>{const t=new Date(d+'T00:00:00');t.setDate(t.getDate()+n);return iso(t)};
+const thD=d=>d?new Date(d+'T00:00:00').toLocaleDateString('th-TH-u-ca-buddhist',{day:'numeric',month:'long',year:'numeric'}):'';
+const thS=d=>new Date(d+'T00:00:00').toLocaleDateString('th-TH-u-ca-buddhist',{day:'numeric',month:'short',year:'2-digit'});
+const n=v=>(+v||0).toLocaleString('th-TH',{maximumFractionDigits:2});
+const G1='กิจกรรมงานอาคาร และท่อส่งน้ำริมตลิ่ง',G2='กิจกรรมงานดิน',G3='กิจกรรมงานระบบส่งน้ำ และอาคารประกอบ อื่น ๆ';
+const w=(g,l)=>l.map(([n,u])=>({g,n,u}));
+const DEF={agency:'ฝ่ายส่งน้ำและบำรุงรักษาที่ 3 โครงการส่งน้ำและบำรุงรักษาน้ำก่ำ',project:'สถานีสูบน้ำด้วยไฟฟ้าพร้อมระบบส่งน้ำบ้านนาบัว',loc:'ตำบลโคกหินแฮ่ อำเภอเรณูนคร จังหวัดนครพนม',budget:30000000,sup:'นายมานัส ฉายจรรยา',pos:'วิศวกรชลประทานชำนาญการ',
+labor:[['วิศวกร'],['ช่างชลประทาน'],['พนักงานขับเครื่องจักรกล'],['คนงานทั่วไป']].map(a=>({n:a[0],u:'คน'})),
+mach:['รถบรรทุกขนาด 1 ตัน','รถบรรทุกขนาด 2 ตัน','รถขุดตีนตะขาบ ขนาด 150 แรงม้า','รถบดล้อเหล็ก ขนาด 10 ตัน'].map(x=>({n:x,u:'คัน'})),
+works:[...w(G1,[['งานโรงเก็บวัสดุ','แห่ง'],['งานท่อเหล็กส่งน้ำริมตลิ่ง','แห่ง']]),...w(G2,[['งานดินขุดแนวท่อส่งน้ำ','เมตร'],['งานดินถมบดอัดแน่น','เมตร']]),
+...w(G3,[['งานทรายหยาบอัดแน่นรองพื้นท่อ','ลบ.ม.'],['งานวางท่อและอุปกรณ์ประกอบ - สาย MP','เมตร'],['งานวางท่อและอุปกรณ์ประกอบ - สาย 1R-MP','เมตร'],['งานวางท่อและอุปกรณ์ประกอบ - สาย 2R-MP','เมตร'],['งานวางท่อและอุปกรณ์ประกอบ - สาย 2R-1L-MP','เมตร'],['งาน Gate Valve ท่อส่งน้ำเข้านา','แห่ง'],['งานอาคารบ่อดักตะกอน','แห่ง'],['งานอาคาร Gate Valve ท่อแยก','แห่ง'],['งานอาคารปลายท่อส่งน้ำ','แห่ง'],['งานหลักเสาขอบทาง','แห่ง']])]};
+let cfg=structuredClone(DEF),reps={},day=iso(),tab='entry',db=null,from='',to='',dirty=false;
+
+function st(m,e){const s=$('#st');if(s){s.textContent=m;s.className=e?'er':''}}
+const API='https://script.google.com/macros/s/AKfycbwjC94htHKDba_PLTVqyn--NOijT7yKSWczN5Grn10rtHM_rQs-GKxulLYWpFSGy_c/exec';
+let pw=localStorage.getItem('pw')||'';const PH={};
+async function api(a,p={}){const r=await fetch(API,{method:'POST',body:JSON.stringify({a,pw,...p})});const t=await r.text();let j;try{j=JSON.parse(t)}catch(x){throw new Error('ตอบกลับจาก Apps Script ไม่ถูกต้อง ตรวจว่า Deploy แบบ Anyone และ URL ถูกต้อง')}if(!j.ok){if(j.err==='auth'){pw='';localStorage.removeItem('pw')}throw new Error(j.err)}return j}
+async function put(kind,id,obj){if(kind==='c')await api('saveCfg',{data:obj});else await api('saveRep',{date:id,data:obj})}
+async function refresh(){try{const j=await api('list');if(j.cfg)cfg={...DEF,...j.cfg};reps=j.reps||{};draw()}catch(e){alert('เชื่อมต่อ Google Sheets ไม่สำเร็จ: '+(e.message==='auth'?'รหัสผ่านไม่ถูกต้อง กรุณารีเฟรชหน้าแล้วกรอกใหม่':e.message))}}
+async function boot(){render();if(!pw){pw=prompt('กรอกรหัสผ่านของทีม')||'';localStorage.setItem('pw',pw)}refresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dirty)refresh()})}
+function toURL(b){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+function hyd(){document.querySelectorAll('img[data-pid]').forEach(async i=>{const id=i.dataset.pid;if(!PH[id]){try{PH[id]=(await api('photo',{id})).data}catch(e){return}}i.src=PH[id]})}
+function draw(){if(dirty&&tab==='entry'){const a=$('#side');if(a)a.innerHTML=side();return}render()}
+
+const dn=()=>`<div class="bar np"><button data-s="-1" aria-label="วันก่อนหน้า">‹</button><input type="date" id="dt" value="${day}"><button data-s="1" aria-label="วันถัดไป">›</button><strong>${thD(day)}</strong></div>`;
+const side=()=>`<div class="card"><h3>วันที่บันทึกแล้ว</h3>${Object.keys(reps).sort().reverse().map(d=>`<button class="dy${d===day?' on':''}" data-d="${d}">${thS(d)}</button>`).join('')||'<p class="sm" style="margin:6px">ยังไม่มีข้อมูล</p>'}</div>`;
+
+function entry(){
+  const r=reps[day]||{},L=r.labor||{},M=r.mach||{},W=r.work||{};ph=structuredClone(r.photos||{});
+  const row=(g,x,O)=>`<label class="rw"><span>${esc(x.n)}</span><input type="number" inputmode="decimal" min="0" step="any" data-g="${g}" data-n="${esc(x.n)}" value="${O[x.n]??''}"><em>${esc(x.u)}</em></label>`;
+  let pg='',ws='';cfg.works.forEach(x=>{if(x.g!==pg){ws+=`<h4>${esc(x.g)}</h4>`;pg=x.g}ws+=row('work',x,W)});
+  return `${dn()}<div class="grid"><div>
+  <div class="card"><label class="sm">เลขที่หนังสือ (ที่)</label><input id="no" value="${esc(r.no||'')}"></div>
+  <div class="card"><h3>1. ผู้ควบคุมงาน ช่างฝีมือ และคนงาน</h3><p class="sm" style="margin:0 0 6px">ผู้ควบคุมงาน: ${esc(cfg.sup)} (${esc(cfg.pos)})</p>${cfg.labor.map(x=>row('labor',x,L)).join('')}<div class="tt"><span>รวมทั้งหมด</span><span><span id="lt">0</span> คน</span></div></div>
+  <div class="card"><h3>2. เครื่องจักรและเครื่องมือที่นำมาใช้งาน</h3>${cfg.mach.map(x=>row('mach',x,M)).join('')}</div>
+  <div class="card"><h3>3. สภาพการปฏิบัติงาน — ผลการปฏิบัติงานที่ทำได้ในวันนี้</h3>${ws}<h4>3.2 ปัญหาและอุปสรรค</h4><textarea id="pb" rows="2">${esc(r.problems??'ไม่มี')}</textarea></div>
+  <div class="card"><h3>4. เหตุการณ์แวดล้อม</h3><select id="wx">${(cw=>[...new Set(['ท้องฟ้าโปร่ง','ฝนตกเล็กน้อย','ไม่มีการปฏิบัติงาน',cw])].map(o=>`<option${o===cw?' selected':''}>${esc(o)}</option>`).join(''))(r.weather||'ท้องฟ้าโปร่ง')}</select></div>
+  ${phCard()}<div class="bar"><button class="btn p" data-a="save">บันทึกข้อมูล</button><button class="btn" data-a="cp">คัดลอกกำลังคน/เครื่องจักรจากวันก่อนหน้า</button><button class="btn" data-a="view">ดูรายงานวันนี้</button><span id="st" role="status"></span></div>
+  </div><aside id="side">${side()}</aside></div>`;
+}
+let ph={};
+const pimg=id=>`<img data-pid="${esc(id)}" alt="รูปถ่ายหน้างาน"${PH[id]?` src="${PH[id]}"`:''}>`;
+function phCard(){return `<div class="card"><h3>5. รูปถ่ายหน้างาน (2 หน้า หน้าละ 2 รูป)</h3>${[0,1].map(p=>`<h4>หน้า ${p+1}</h4><div class="fl">${[0,1].map(j=>{const k=p*2+j,o=ph[k]||{};return `<div><div class="fr" id="pf${k}">${o.id?pimg(o.id):`<span class="sm">รูปที่ ${k+1}</span>`}</div><input type="file" accept="image/*" data-f="${k}" style="margin-top:6px"><input data-c="${k}" placeholder="คำบรรยายใต้ภาพ" value="${esc(o.cap||'')}" style="margin-top:6px"><button class="btn" data-a="rm" data-k="${k}" style="margin-top:6px">ลบรูป</button></div>`}).join('')}</div>`).join('')}</div>`}
+async function shrink(f){const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
+async function up(i){const k=i.dataset.f,f=i.files[0];if(!f)return;st('กำลังอัปโหลดรูป');
+  try{const du=await toURL(await shrink(f)),a=await api('upload',{name:day+'_'+k+'.jpg',data:du});PH[a.id]=du;ph[k]={...(ph[k]||{}),id:a.id};dirty=true;$('#pf'+k).innerHTML=pimg(a.id);st('อัปโหลดรูปแล้ว กดบันทึกข้อมูลเพื่อยืนยัน')}catch(e){st('อัปโหลดรูปไม่สำเร็จ: '+(e.message||e.code||''),1)}}
+function rm(k){if(ph[k])delete ph[k].id;$('#pf'+k).innerHTML=`<span class="sm">รูปที่ ${+k+1}</span>`;dirty=true;st('ลบรูปแล้ว กดบันทึกข้อมูลเพื่อยืนยัน')}
+const pages=(r,d)=>[0,1].map(p=>`<div class="pp"><h3 style="text-align:center;font-size:1.15rem">ภาพถ่ายหน้างาน (หน้า ${p+1}/2)</h3><p style="text-align:center">ปฏิบัติงานวันที่ ${thD(d)}</p>${[0,1].map(j=>{const o=(r.photos||{})[p*2+j]||{};return `<div class="pfr">${o.id?pimg(o.id):''}</div><p class="cap">${esc(o.cap||'')}</p>`}).join('')}</div>`).join('');
+function collect(){
+  const r={no:$('#no').value,problems:$('#pb').value,weather:$('#wx').value,labor:{},mach:{},work:{}};
+  document.querySelectorAll('[data-g]').forEach(i=>{if(i.value!==''&&!isNaN(+i.value))r[i.dataset.g][i.dataset.n]=+i.value});
+  document.querySelectorAll('[data-c]').forEach(i=>{ph[i.dataset.c]={...(ph[i.dataset.c]||{}),cap:i.value}});
+  r.photos={};Object.entries(ph).forEach(([k,o])=>{if(o.id||o.cap)r.photos[k]={id:o.id||'',cap:o.cap||''}});return r;
+}
+function upd(){const t=$('#lt');if(t)t.textContent=n([...document.querySelectorAll('[data-g=labor]')].reduce((s,i)=>s+(+i.value||0),0))}
+async function save(){st('กำลังบันทึก');try{const r=collect();await put('r',day,r);reps[day]=r;dirty=false;st('บันทึกแล้ว (ช่องที่ไม่ได้กรอกจะเว้นว่างไว้)');$('#side').innerHTML=side()}catch(e){st('บันทึกไม่สำเร็จ: '+(e.message||e.code||'ไม่ทราบสาเหตุ'),1)}}
+function cp(){
+  const p=reps[Object.keys(reps).filter(k=>k<day).sort().pop()];if(!p)return st('ไม่พบข้อมูลวันก่อนหน้า',1);
+  document.querySelectorAll('[data-g=labor],[data-g=mach]').forEach(i=>i.value=(p[i.dataset.g]||{})[i.dataset.n]??'');
+  dirty=true;upd();st('คัดลอกแล้ว ตรวจสอบแล้วกดบันทึกข้อมูล');
+}
+
+const tr=(a,b,v,u,bd)=>`<tr${bd?' class="bd"':''}><td>${esc(a)}</td><td class="r">${b}</td><td class="nm">${n(v)}</td><td class="u">${esc(u)}</td></tr>`;
+function memo(d){
+  const r=reps[d]||{},c=cfg,L=r.labor||{},M=r.mach||{},W=r.work||{},lt=c.labor.reduce((s,x)=>s+(+L[x.n]||0),0);
+  let pg='',ws='';c.works.forEach((x,i)=>{if(x.g!==pg){ws+=`<tr><td colspan="4" class="gh">${esc(x.g)}</td></tr>`;pg=x.g}ws+=tr(`${i+1}) ${x.n}`,'ปริมาณงานที่ทำได้',W[x.n],x.u)});
+  return `<div class="paper" id="paper"><h2>บันทึกข้อความ</h2>
+  <p><b>ส่วนราชการ</b> ${esc(c.agency)}</p><p><b>ที่</b> ${esc(r.no||'')} &nbsp;&nbsp;&nbsp;&nbsp; <b>วันที่</b> ${thD(d)}</p>
+  <p><b>เรื่อง</b> บันทึกสภาพการปฏิบัติงานและเหตุการณ์แวดล้อมประจำวัน</p><hr>
+  <p><b>โครงการ</b> ${esc(c.project)}<br>${esc(c.loc)}</p>
+  <p><b>งบประมาณ</b> ${(+c.budget||0).toLocaleString('th-TH',{minimumFractionDigits:2})} บาท &nbsp;&nbsp; <b>ปฏิบัติงานวันที่</b> ${thD(d)}</p>
+  <h3>1. รายชื่อผู้ควบคุมงาน จำนวนช่างฝีมือและจำนวนคนงาน</h3>
+  <p class="i">1.1 รายชื่อผู้ควบคุมงาน</p><p class="i2">(1) ${esc(c.sup)} &nbsp;&nbsp; ตำแหน่ง ${esc(c.pos)}</p>
+  <p class="i">1.2 จำนวนช่างฝีมือ</p><table class="t">${c.labor.map((x,i)=>tr(`(${i+1}) ${x.n}`,'จำนวน',L[x.n],x.u)).join('')}${tr('รวมทั้งหมด','จำนวน',lt,'คน',1)}</table>
+  <h3>2. เครื่องจักรและเครื่องมือที่นำมาใช้งาน</h3><table class="t">${c.mach.map((x,i)=>tr(`2.${i+1} ${x.n}`,'จำนวน',M[x.n],x.u)).join('')}</table>
+  <h3>3. สภาพการปฏิบัติงาน</h3><p class="i">3.1 ประเภทงาน ขั้นตอนการปฏิบัติงาน และผลการปฏิบัติงาน</p><table class="t">${ws}</table>
+  <p class="i">3.2 ปัญหาและอุปสรรค &nbsp; ${esc(r.problems||'ไม่มี')}</p>
+  <h3>4. เหตุการณ์แวดล้อม &nbsp; <span style="font-weight:400">${esc(r.weather||'')}</span></h3>
+  <div class="sg">ลงชื่อ ........................................ ผู้ควบคุมงาน<br>( ${esc(c.sup)} )<br>${esc(c.pos)}</div>${pages(r,d)}</div>`;
+}
+const act=()=>`<button data-a="pr">พิมพ์ / บันทึกเป็น PDF</button><button data-a="dl">ดาวน์โหลดเป็น Word</button><span id="st" role="status"></span>`;
+function report(){return `<div class="bar np">${dn().replace(/^<div class="bar np">|<\/div>$/g,'')}${act()}</div>${reps[day]?'':'<p class="warn np">ยังไม่มีข้อมูลของวันนี้ จึงแสดงแบบฟอร์มเปล่า</p>'}${memo(day)}`}
+
+function summ(){
+  const ks=Object.keys(reps).sort();if(!from)from=ks[0]||day;if(!to)to=ks[ks.length-1]||day;
+  const rg=ks.filter(k=>k>=from&&k<=to),up=ks.filter(k=>k<=to);
+  const v=(k,g,m)=>+((reps[k][g]||{})[m])||0,tot=(k,g,l)=>l.reduce((s,x)=>s+v(k,g,x.n),0);
+  const days=rg.map(k=>`<tr><td>${thS(k)}</td><td class="n">${n(tot(k,'labor',cfg.labor))}</td><td class="n">${n(tot(k,'mach',cfg.mach))}</td><td>${esc(reps[k].weather||'')}</td><td>${esc(reps[k].problems||'')}</td></tr>`).join('');
+  const wk=cfg.works.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.u)}</td><td class="n">${n(rg.reduce((s,k)=>s+v(k,'work',x.n),0))}</td><td class="n">${n(up.reduce((s,k)=>s+v(k,'work',x.n),0))}</td></tr>`).join('');
+  return `<div class="bar np"><label>ตั้งแต่ <input type="date" id="fr" value="${from}"></label><label>ถึง <input type="date" id="to2" value="${to}"></label>${act()}</div>
+  <div class="paper" id="paper"><h2 style="font-size:1.5rem">รายงานสรุปผลการปฏิบัติงาน</h2><p style="text-align:center">${esc(c(cfg).project)}<br>${esc(cfg.loc)}<br>ระหว่างวันที่ ${thD(from)} ถึง ${thD(to)} (${rg.length} วัน)</p>
+  <h3>ผลการปฏิบัติงานรายการงาน</h3><table class="g"><tr><th>รายการงาน</th><th>หน่วย</th><th>รวมในช่วงที่เลือก</th><th>สะสมถึง ${thS(to)}</th></tr>${wk}</table>
+  <h3>บันทึกรายวัน</h3><table class="g"><tr><th>วันที่</th><th>คนงานรวม (คน)</th><th>เครื่องจักรรวม (คัน)</th><th>เหตุการณ์แวดล้อม</th><th>ปัญหาและอุปสรรค</th></tr>${days||'<tr><td colspan="5">ไม่มีข้อมูลในช่วงนี้</td></tr>'}
+  <tr><td><b>รวม</b></td><td class="n"><b>${n(rg.reduce((s,k)=>s+tot(k,'labor',cfg.labor),0))}</b> คน-วัน</td><td class="n"><b>${n(rg.reduce((s,k)=>s+tot(k,'mach',cfg.mach),0))}</b> คัน-วัน</td><td colspan="2"></td></tr></table></div>`;
+}
+function c(x){return x}
+
+function sets(){
+  const f=(id,l,val,t)=>`<label><span>${l}</span><input id="${id}" ${t||''} value="${esc(val)}"></label>`,ta=(id,l,val,r)=>`<label style="display:block;margin-top:10px"><span class="sm">${l}</span><textarea id="${id}" rows="${r}">${esc(val)}</textarea></label>`;
+  return `<div class="card"><h3>ข้อมูลโครงการ (แสดงในหัวรายงาน)</h3><div class="fl">${f('s1','ส่วนราชการ',cfg.agency)}${f('s2','ชื่อโครงการ',cfg.project)}${f('s3','ที่ตั้ง',cfg.loc)}${f('s4','งบประมาณ (บาท)',cfg.budget,'type="number"')}${f('s5','ผู้ควบคุมงาน',cfg.sup)}${f('s6','ตำแหน่ง',cfg.pos)}</div></div>
+  <div class="card"><h3>รายการในแบบฟอร์ม</h3><p class="sm">หนึ่งบรรทัดต่อหนึ่งรายการ คั่นด้วยเครื่องหมาย |</p>
+  ${ta('s7','ช่างฝีมือและคนงาน: ชื่อ | หน่วย',cfg.labor.map(x=>`${x.n} | ${x.u}`).join('\n'),5)}${ta('s8','เครื่องจักร: ชื่อ | หน่วย',cfg.mach.map(x=>`${x.n} | ${x.u}`).join('\n'),5)}${ta('s9','รายการงาน: กลุ่มกิจกรรม | ชื่องาน | หน่วย',cfg.works.map(x=>`${x.g} | ${x.n} | ${x.u}`).join('\n'),12)}</div>
+  <div class="bar"><button class="btn p" data-a="ss">บันทึกการตั้งค่า</button><span id="st" role="status"></span></div>`;
+}
+async function ss(){
+  const g=id=>$('#'+id).value,L=t=>t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]);
+  const x={agency:g('s1'),project:g('s2'),loc:g('s3'),budget:+g('s4')||0,sup:g('s5'),pos:g('s6'),labor:L(g('s7')).map(a=>({n:a[0],u:a[1]||'คน'})),mach:L(g('s8')).map(a=>({n:a[0],u:a[1]||'คัน'})),works:L(g('s9')).map(a=>({g:a[0],n:a[1]||a[0],u:a[2]||''}))};
+  try{await put('c',0,x);cfg=x;$('#hp').textContent=x.project;st('บันทึกการตั้งค่าแล้ว')}catch(e){st('บันทึกไม่สำเร็จ: '+(e.message||e.code||''),1)}
+}
+async function dl(){
+  const h=`<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:'TH SarabunPSK',Sarabun,sans-serif;font-size:16pt}table{width:100%;border-collapse:collapse}.g td,.g th{border:1px solid #000;padding:2px 6px}.r,.nm{text-align:right}</style></head><body>${$('#paper').outerHTML}</body></html>`;
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'application/msword'}));a.download=`รายงาน-${tab==='report'?day:from+'_'+to}.doc`;a.click()}catch(e){st('ดาวน์โหลดไม่สำเร็จ',1)}
+}
+function pr(){try{window.print()}catch(e){st('พิมพ์ไม่ได้ในมุมมองนี้ ให้ใช้ดาวน์โหลดเป็น Word',1)}}
+
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('#hp').textContent=cfg.project;
+  $('#app').innerHTML={entry,report,summary:summ,set:sets}[tab]();
+  if(tab==='entry')upd();hyd();
+}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;dirty=false;render()}});
+const A=$('#app');
+A.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){day=sh(day,+b.dataset.s);dirty=false;render()}
+  else if(b.dataset.d){day=b.dataset.d;dirty=false;render()}
+  else if(b.dataset.a){({save,cp,pr,dl,ss,rm:()=>rm(b.dataset.k),view:()=>{tab='report';render()}})[b.dataset.a]()}
+});
+A.addEventListener('change',e=>{
+  const i=e.target.id;if(e.target.dataset.f!==undefined)return up(e.target);
+  if(i==='dt'){day=e.target.value||day;dirty=false;render()}
+  else if(i==='fr'){from=e.target.value;render()}else if(i==='to2'){to=e.target.value;render()}
+});
+A.addEventListener('input',e=>{if(tab==='entry'&&e.target.id!=='dt'){dirty=true;upd()}});
+boot();
+</script></body></html>
